@@ -5,7 +5,7 @@ import { mqttService } from './services/mqtt.js';
 import { renderSidebar } from './components/sidebar.js';
 import { renderNavbar, updateNavbarMqttStatus } from './components/navbar.js';
 import { renderDashboard, setDeviceStatus, setDoorState } from './pages/dashboard.js';
-import { renderManageCards } from './pages/manage-cards.js';
+import { cleanupManageCards, renderManageCards } from './pages/manage-cards.js';
 import { renderAccessLogs } from './pages/access-logs.js';
 import { debugError, debugLog, showToast } from './utils/notifications.js';
 
@@ -113,6 +113,7 @@ function scheduleRouteRefresh() {
 
 async function navigate(route) {
   debugLog('CP-APP-NAV', 'Navigasi route dimulai.', { route });
+  cleanupManageCards();
   const isAllowed = await requireAuth();
   if (!isAllowed) return;
 
